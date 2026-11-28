@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TalentIQ AI | Career Intelligence</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2 class="logo">TalentIQ <span>AI.</span></h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#resume-analyzer">Resume Analyzer</a>
+        <a href="#ats-matcher">ATS Matcher</a>
+        <a href="#improvement-assistant">AI Assistant</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="#resume-analyzer" class="nav-btn">Get Started ↗</a>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="tag">✦ AI POWERED CAREER INTELLIGENCE</div>
+
+    <h1>
+        Discover Your Potential.<br>
+        <span>Build Your Future.</span>
+    </h1>
+
+    <p>
+        Transform your career journey with Artificial Intelligence.
+        Analyze resumes, identify skill gaps and discover opportunities
+        that match your potential.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#resume-analyzer" class="primary-btn">Analyze Resume →</a>
+        <a href="#features" class="secondary-btn">Explore Features</a>
+    </div>
+
+    <div class="hero-stats">
+        <div><h3>AI</h3><p>Smart Analysis</p></div>
+        <div><h3>ATS</h3><p>Resume Scoring</p></div>
+        <div><h3>360°</h3><p>Career Insights</p></div>
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section id="features" class="features-section">
+
+    <div class="section-tag">WHAT WE OFFER</div>
+
+    <h2>Powerful AI Features</h2>
+
+    <p class="section-description">
+        Everything you need to move your career forward.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">📄</div>
+            <h3>Resume Analysis</h3>
+            <p>Extract candidate information and technical skills.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>ATS Score</h3>
+            <p>Evaluate resume compatibility with job descriptions.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💼</div>
+            <h3>Job Matching</h3>
+            <p>Discover suitable job roles based on your skills.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Skill Gap Analysis</h3>
+            <p>Identify missing skills and learning opportunities.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>AI Interview Prep</h3>
+            <p>Prepare for interviews with personalized questions.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Career Roadmap</h3>
+            <p>Explore a personalized professional development plan.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESUME ANALYZER -->
+
+<section class="resume-section" id="resume-analyzer">
+
+    <div class="section-tag">AI RESUME INTELLIGENCE</div>
+
+    <h2>Analyze Your Resume</h2>
+
+    <p class="section-description">
+        Upload your PDF resume and discover your professional profile.
+    </p>
+
+    <div class="upload-box">
+
+        <div class="upload-icon">📄</div>
+
+        <h3>Upload Your Resume</h3>
+
+        <p>PDF format only · Maximum 15 MB</p>
+
+        <input
+            type="file"
+            id="resumeFile"
+            accept=".pdf,application/pdf"
+        >
+
+        <button
+            type="button"
+            class="primary-btn"
+            id="analyzeBtn"
+        >
+            Analyze Resume →
+        </button>
+
+        <p id="uploadMessage" role="status" aria-live="polite"></p>
+
+    </div>
+
+
+    <div id="resumeResult" class="result-box" hidden>
+
+        <h3>Resume Analysis Results</h3>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <small>Candidate Name</small>
+                <h4 id="candidateName">-</h4>
+            </div>
+
+            <div class="result-card">
+                <small>Email Address</small>
+                <h4 id="candidateEmail">-</h4>
+            </div>
+
+            <div class="result-card">
+                <small>Phone Number</small>
+                <h4 id="candidatePhone">-</h4>
+            </div>
+
+            <div class="result-card">
+                <small>Total Skills</small>
+                <h4 id="skillCount">0</h4>
+            </div>
+
+        </div>
+
+        <h3>Technical Skills</h3>
+
+        <div id="skillsList" class="skills-list"></div>
+
+        <h3>Education Details</h3>
+
+        <ul id="educationList"></ul>
+
+        <p id="pageCount"></p>
+
+    </div>
+
+</section>
+
+
+<!-- ATS RESUME MATCHER -->
+
+<section class="resume-section" id="ats-matcher">
+
+    <div class="section-tag">SMART JOB COMPATIBILITY</div>
+
+    <h2>ATS Resume Score</h2>
+
+    <p class="section-description">
+        Compare your resume with a job description and discover
+        how well your skills match the job requirements.
+    </p>
+
+    <div class="upload-box ats-box">
+
+        <div class="upload-icon">🎯</div>
+
+        <h3>Check Your Job Match</h3>
+
+        <p>Upload your resume and paste the job description below.</p>
+
+        <label for="atsResumeFile">Upload PDF Resume</label>
+
+        <input
+            type="file"
+            id="atsResumeFile"
+            accept=".pdf,application/pdf"
+        >
+
+        <label for="jobDescription">Paste Job Description</label>
+
+        <textarea
+            id="jobDescription"
+            rows="9"
+            placeholder="Paste your complete job description here..."
+        ></textarea>
+
+        <button
+            type="button"
+            class="primary-btn"
+            id="atsAnalyzeBtn"
+        >
+            Calculate ATS Score →
+        </button>
+
+        <p id="atsMessage" role="status" aria-live="polite"></p>
+
+    </div>
+
+
+    <!-- ATS RESULTS -->
+
+    <div id="atsResult" class="result-box" hidden>
+
+        <h3>ATS Analysis Report</h3>
+
+        <div class="result-card ats-score-card">
+
+            <small>Resume Match Score</small>
+
+            <h2 id="atsScore">0%</h2>
+
+            <p id="atsScoreMessage">
+                Your job compatibility result
+            </p>
+
+        </div>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <small>Matched Skills</small>
+                <h4 id="matchedCount">0</h4>
+            </div>
+
+            <div class="result-card">
+                <small>Missing Skills</small>
+                <h4 id="missingCount">0</h4>
+            </div>
+
+            <div class="result-card">
+                <small>Required Skills</small>
+                <h4 id="requiredCount">0</h4>
+            </div>
+
+        </div>
+
+        <h3>✅ Matched Skills</h3>
+
+        <div id="matchedSkills" class="skills-list"></div>
+
+        <h3>⚠️ Missing Skills</h3>
+
+        <div id="missingSkills" class="skills-list"></div>
+
+        <h3>💡 Improvement Suggestions</h3>
+
+        <ul id="atsSuggestions"></ul>
+
+        <p class="section-description">
+            Note: This score is based on detected technical skill matches.
+            It is an indicative score, not an official employer ATS result.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- AI RESUME IMPROVEMENT ASSISTANT -->
+
+<section
+    class="resume-section"
+    id="improvement-assistant"
+>
+
+    <div class="section-tag">PERSONALIZED CAREER GUIDANCE</div>
+
+    <h2>AI Resume Improvement Assistant</h2>
+
+    <p class="section-description">
+        Get personalized recommendations to improve your resume,
+        strengthen your skills and become more job-ready.
+    </p>
+
+
+    <div id="improvementResult" class="result-box" hidden>
+
+        <div class="improvement-header">
+
+            <div class="card-icon">🤖</div>
+
+            <h3>Your Personalized Improvement Plan</h3>
+
+            <p>
+                Based on your resume and job description analysis.
+            </p>
+
+        </div>
+
+
+        <!-- SKILL ROADMAP -->
+
+        <div class="improvement-block">
+
+            <h3>🎯 Your Skill Learning Roadmap</h3>
+
+            <p class="section-description">
+                Focus on these missing skills to improve your job readiness.
+            </p>
+
+            <div
+                id="skillRoadmap"
+                class="improvement-grid"
+            ></div>
+
+        </div>
+
+
+        <!-- RESUME SUGGESTIONS -->
+
+        <div class="improvement-block">
+
+            <h3>📝 Resume Improvement Tips</h3>
+
+            <ul id="resumeSuggestions"></ul>
+
+        </div>
+
+
+        <!-- RECOMMENDED KEYWORDS -->
+
+        <div class="improvement-block">
+
+            <h3>🔑 Recommended Job Keywords</h3>
+
+            <p class="section-description">
+                These are keywords from the job description that
+                were detected in your resume.
+            </p>
+
+            <div
+                id="recommendedKeywords"
+                class="skills-list"
+            ></div>
+
+        </div>
+
+
+        <!-- FINAL MESSAGE -->
+
+        <div class="improvement-footer">
+
+            <h3>🚀 Keep Improving!</h3>
+
+            <p>
+                Learn missing skills, build practical projects and
+                update your resume with genuine experience.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="improvementEmpty"
+        class="upload-box"
+    >
+
+        <div class="upload-icon">✨</div>
+
+        <h3>Your Career Growth Starts Here</h3>
+
+        <p>
+            Complete your ATS analysis first to generate
+            your personalized resume improvement plan.
+        </p>
+
+        <a href="#ats-matcher" class="primary-btn">
+            Start ATS Analysis →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about" class="about-section">
+
+    <div class="about-content">
+
+        <div class="section-tag">YOUR CAREER PARTNER</div>
+
+        <h2>Make Smarter <span>Career Decisions.</span></h2>
+
+        <p>
+            TalentIQ AI combines Machine Learning, Natural Language
+            Processing and intelligent matching techniques to help
+            candidates understand their strengths and explore
+            career opportunities.
+        </p>
+
+        <a href="#resume-analyzer" class="primary-btn">
+            Start Your Journey →
+        </a>
+
+    </div>
+
+    <div class="about-visual">
+
+        <div class="visual-circle">✦</div>
+
+        <h3>Intelligence Meets Opportunity</h3>
+
+        <p>Analyze. Improve. Grow.</p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>TalentIQ <span>AI.</span></h3>
+
+    <p>Intelligent Resume & Career Recommendation System</p>
+
+    <p>© 2026 TalentIQ AI. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
